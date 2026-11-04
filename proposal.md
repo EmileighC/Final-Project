@@ -1,5 +1,4 @@
-# Title
-aMAZEing Game
+# the aMAZEing Game
 
 ## Repository
 
