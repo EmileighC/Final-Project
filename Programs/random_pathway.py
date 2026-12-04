@@ -22,6 +22,11 @@ GREEN = (0, 0, 255)
 # Keep note of our possible movements for later...
 movement = [(0, 1), (1, 0), (-1, 0), (0, -1)]
 
+stack = [(0, 0)]
+visited = {(0, 0)}
+
+clock = pygame.time.Clock()
+
 def draw_grid():
     for X in range(0, width, cell_size):
         for Y in range(0, height, cell_size):
@@ -38,3 +43,45 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+            if stack:
+                x, y = stack[-1]
+        random.shuffle(movement)
+
+        if (x, y) == (n - 1, n - 1):
+            break
+
+        for dx, dy in movement:
+            nx, ny = x + dx, y + dy
+
+            if 0 <= nx < n and 0 <= ny < n and ((nx, ny) not in visited):
+                stack.append((nx, ny))
+                visited.add((nx, ny))
+                break
+        else:
+            stack.pop()
+
+    screen.fill((0, 0, 0))
+    draw_grid()
+
+    for x, y in stack:
+        draw_cell(x, y)
+
+    screen.fill((0, 0, 0))
+    draw_grid()
+    
+    pygame.display.flip()
+
+# utilizing matplotlib
+grid = np.zeros((n, n))
+
+for x, y in stack:
+    grid[y, x] = 1
+
+plt.imshow(grid, cmap='binary')
+plt.show()
+
+while True:
+    if input() == "YES":
+        pygame.quit()
+        break
