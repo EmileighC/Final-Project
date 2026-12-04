@@ -1,0 +1,1 @@
+# will define our maze blocks/wallks/paths
