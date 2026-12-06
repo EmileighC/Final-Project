@@ -255,7 +255,7 @@ class GamePlay:
                                                     (self.CellWidth, self.CellWidth)).convert_alpha()
                 self.screen.blit(home_image, home_image.get_rect(center=Dest))
             elif (x, y) == (self.MazeGame.width - 1, self.MazeGame.height - 1):
-                start_image = pygame.transform.scale(pygame.image.load(f"{self.MazeImagesPath}/Home.png"),
+                start_image = pygame.transform.scale(pygame.image.load(f"{self.MazeImagesPath}/Start.png"),
                                                      (self.CellWidth, self.CellWidth)).convert_alpha()
                 self.screen.blit(start_image, start_image.get_rect(center=Dest))
 
