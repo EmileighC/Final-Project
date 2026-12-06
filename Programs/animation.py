@@ -1,22 +1,18 @@
-# will hold our ghosts walking animation
-
-# 1. make new folders for updated "down", "up", "left", "right" sprites that include the movement
-# 2. use time and ticking to make animation happen
-
 import pygame
 from sys import exit
 
 pygame.init()
 screen = pygame.display.set_mode((400, 400))
 
+
 class Player:
     def __init__(self, Screen: pygame.Surface, image_path):
         self.screen = Screen
         self.image = {
-            'up': [(pygame.image.load(f"{image_path}/Up/{i}.png").convert_alpha()) for i in range(10, 12)],
-            'down': [pygame.image.load(f"{image_path}/Down/{i}.png").convert_alpha() for i in range(1, 3)],
-            'left': [pygame.image.load(f"{image_path}/Left/{i}.png").convert_alpha() for i in range(4, 6)],
-            'right': [pygame.image.load(f"{image_path}/Right/{i}.png").convert_alpha() for i in range(7, 9)]
+            'up': [(pygame.image.load(f"{image_path}/up/{i}.png").convert_alpha()) for i in range(13, 17)],
+            'down': [pygame.image.load(f"{image_path}/down/{i}.png").convert_alpha() for i in range(1, 5)],
+            'left': [pygame.image.load(f"{image_path}/left/{i}.png").convert_alpha() for i in range(5, 9)],
+            'right': [pygame.image.load(f"{image_path}/right/{i}.png").convert_alpha() for i in range(9, 13)]
         }
         self.direction = 'down'
         self.is_pressed = False
@@ -45,7 +41,7 @@ class Player:
             self.screen.blit(self.image[self.direction][0], rect[0])
 
 
-player = Player(screen, "../../Images/Player")
+player = Player(screen, "../../media/images/Player")
 start_ticks = pygame.time.get_ticks()
 
 while True:
