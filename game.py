@@ -76,8 +76,9 @@ while True:
     # The Game!
     if Game.is_active:
         if Game.LevelScreen:
-            # Background Static
-            main_menu.BackgroundDisplay(MainMenuBackground[0])
+            # Background Animation
+            main_menu.BackgroundFrameIndex = (MillisecondsPassed % (MainMenuBackgroundFrameTime * len(MainMenuBackground))) // MainMenuBackgroundFrameTime
+            main_menu.BackgroundDisplay(MainMenuBackground[main_menu.BackgroundFrameIndex])
             # Buttons
             GLB_Easy.display()
             GLB_Medium.display()
@@ -147,12 +148,11 @@ while True:
                 pygame.mixer.music.set_volume(0.2 * int(GamePreferences.MusicState))
                 pygame.mixer.music.play()
         elif Game.GameOverScreen:
-            # Background Static
+            # Background Animation
             main_menu.BackgroundFrameIndex = (MillisecondsPassed % (MainMenuBackgroundFrameTime * len(MainMenuBackground))) // MainMenuBackgroundFrameTime
             main_menu.BackgroundDisplay(MainMenuBackground[main_menu.BackgroundFrameIndex])
             Game.GameOverScreenDisplay()
             GameOver_Back.display()
-
 
             # Back to Main Menu
             if GameOver_Back.is_Clicked():
@@ -169,7 +169,7 @@ while True:
 
     # Preferences
     if GamePreferences.is_active:
-        # Background Static
+        # Background Animation
         main_menu.BackgroundFrameIndex = (MillisecondsPassed % (
                 MainMenuBackgroundFrameTime * len(MainMenuBackground))) // MainMenuBackgroundFrameTime
         main_menu.BackgroundDisplay(MainMenuBackground[main_menu.BackgroundFrameIndex])
