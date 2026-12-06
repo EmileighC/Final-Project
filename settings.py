@@ -65,7 +65,7 @@ IntroTime = 3
 PygameLogo = LoadScaledImage("media/images/Logos/TitleText.png", scaling_factor=(1 / 3))
 PygameLogoPosition = ((WINDOW_DIM[0] / 2), (WINDOW_DIM[1] / 2) - 100)
 
-IntroFontSize = 100
+IntroFontSize = 70
 MazeHeadingFont = pygame.font.Font("media/fonts/HexoriaRegular-BLKMw.ttf", IntroFontSize)
 IntroMazeText = MazeHeadingFont.render("A Maze...", True, 'White')
 
