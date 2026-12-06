@@ -1,3 +1,4 @@
+# Randomly generating our maze
 import random
 import pygame
 from sys import exit

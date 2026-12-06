@@ -1,3 +1,4 @@
+# Coordinates our game to be playable by combining our other modules!
 import random
 import heapq
 import time

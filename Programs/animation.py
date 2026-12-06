@@ -1,3 +1,4 @@
+# 1. Animating our player movements (up, down, left, right)
 import pygame
 from sys import exit
 

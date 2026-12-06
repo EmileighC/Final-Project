@@ -1,3 +1,4 @@
+# Will hold our preferences for music (turning it on/off) but is mostly just the screen/menu!
 import pygame
 
 

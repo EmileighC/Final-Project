@@ -1,3 +1,4 @@
+# Contains our settings and more "aesthetics" but also functionality for things especially UI
 import pygame
 import sys
 import os

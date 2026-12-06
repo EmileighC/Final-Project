@@ -1,3 +1,7 @@
+# 1. Defining our cells
+# 2. Maze grid & tracking 
+# 3. Solving our maze 
+# 4. Drawing our (solved) maze
 from random import choice
 import pygame
 import sys

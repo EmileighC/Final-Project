@@ -1,3 +1,5 @@
+# 1. Generating our maze blocks and traversing through those blocks
+# 2. accounting for solved maze and backtracking too
 import random
 import heapq
 

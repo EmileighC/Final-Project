@@ -1,3 +1,6 @@
+# Our main grouping that will be what is used to start the game
+# Going to contain key loops and functions that pull from others 
+# Housing our menus, the intro screen, the game itself, buttons
 from settings import *
 import time
 

@@ -1,3 +1,4 @@
+# Making our animated background 
 import os
 import shutil
 import cv2

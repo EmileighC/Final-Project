@@ -1,3 +1,4 @@
+# Our random path generator
 import pygame
 import random
 import numpy as np

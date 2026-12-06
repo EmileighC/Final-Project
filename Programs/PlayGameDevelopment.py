@@ -1,3 +1,6 @@
+# Heavily focusing on playing within the maze and interacting with it..
+# Which needs to include the solved maze and backtracking
+# Accounts for player movements
 from random import choice
 import pygame
 import heapq
