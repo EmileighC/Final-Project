@@ -148,7 +148,8 @@ while True:
                 pygame.mixer.music.play()
         elif Game.GameOverScreen:
             # Background Static
-            main_menu.BackgroundDisplay(MainMenuBackground[0])
+            main_menu.BackgroundFrameIndex = (MillisecondsPassed % (MainMenuBackgroundFrameTime * len(MainMenuBackground))) // MainMenuBackgroundFrameTime
+            main_menu.BackgroundDisplay(MainMenuBackground[main_menu.BackgroundFrameIndex])
             Game.GameOverScreenDisplay()
             GameOver_Back.display()
 
@@ -169,7 +170,9 @@ while True:
     # Preferences
     if GamePreferences.is_active:
         # Background Static
-        main_menu.BackgroundDisplay(MainMenuBackground[0])
+        main_menu.BackgroundFrameIndex = (MillisecondsPassed % (
+                MainMenuBackgroundFrameTime * len(MainMenuBackground))) // MainMenuBackgroundFrameTime
+        main_menu.BackgroundDisplay(MainMenuBackground[main_menu.BackgroundFrameIndex])
 
         GP_MusicText.display()
         GP_Back.display()
