@@ -3,8 +3,6 @@ import pygame
 import sys
 import heapq
 
-# sys.setrecursionlimit(10000)  # Example to increase the recursion limit to 10000
-
 class Cell:
     def __init__(self, x, y):
         self.x = x
@@ -235,6 +233,5 @@ while True:
             sys.exit()
 
     screen.fill((255, 255, 255))
-    # p.draw_maze(screen)
     p.Draw_SolvedMaze(screen)
     pygame.display.flip()

@@ -1,11 +1,9 @@
 import random
 import heapq
 
-
 def heuristic(x, y):
     # Manhattan distance
     return abs(x - 1) + abs(y - 1)
-
 
 class Maze:
     def __init__(self, Width, Height):

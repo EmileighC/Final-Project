@@ -4,7 +4,6 @@ from sys import exit
 pygame.init()
 screen = pygame.display.set_mode((400, 400))
 
-
 class Player:
     def __init__(self, Screen: pygame.Surface, image_path):
         self.screen = Screen
@@ -12,8 +11,7 @@ class Player:
             'up': [(pygame.image.load(f"{image_path}/up/{i}.png").convert_alpha()) for i in range(13, 17)],
             'down': [pygame.image.load(f"{image_path}/down/{i}.png").convert_alpha() for i in range(1, 5)],
             'left': [pygame.image.load(f"{image_path}/left/{i}.png").convert_alpha() for i in range(5, 9)],
-            'right': [pygame.image.load(f"{image_path}/right/{i}.png").convert_alpha() for i in range(9, 13)]
-        }
+            'right': [pygame.image.load(f"{image_path}/right/{i}.png").convert_alpha() for i in range(9, 13)]}
         self.direction = 'down'
         self.is_pressed = False
 

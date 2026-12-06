@@ -7,7 +7,6 @@ import pygame
 
 setrecursionlimit(100000)  # To ensure that generate_maze_main function doesn't give an error
 
-
 # For solving A*
 def heuristic(x, y):
     # Manhattan distance
@@ -123,8 +122,7 @@ class Player:
             'up': [(pygame.image.load(f"{image_path}/Up/{i}.png").convert_alpha()) for i in range(13, 17)],
             'down': [pygame.image.load(f"{image_path}/Down/{i}.png").convert_alpha() for i in range(1, 5)],
             'left': [pygame.image.load(f"{image_path}/Left/{i}.png").convert_alpha() for i in range(5, 9)],
-            'right': [pygame.image.load(f"{image_path}/Right/{i}.png").convert_alpha() for i in range(9, 13)]
-        }
+            'right': [pygame.image.load(f"{image_path}/Right/{i}.png").convert_alpha() for i in range(9, 13)]}
         self.direction = 'down'
         self.is_pressed = False
 
@@ -143,9 +141,6 @@ class Player:
             self.is_pressed = True
         else:
             self.is_pressed = False
-
-        #print(self.direction)
-        #print(len(self.image[self.direction]))
 
         rect = [pygame.transform.scale(self.image[self.direction][i],
                                        (int(PlayerWidth * 8 / 10), int(PlayerWidth * 8 / 10))).get_rect(center=center)
@@ -184,7 +179,6 @@ class GamePlay:
         self.PlayerCellCoordinates = (1, 1)
         self.XShift = self.screen.get_width() / 10
         self.BackgroundType = 0
-        # self.TotalBackgroundTypes = 5
         self.MazeVisibility = MazeCellVisibility
         self.MazeImagesPath = MazeImagesPath
         self.CellWidth = int(self.screen.get_height() / self.MazeVisibility)
@@ -192,7 +186,6 @@ class GamePlay:
         GO_Image = pygame.image.load(GameOverImgAddress)
         self.GameOverImage = pygame.transform.scale(GO_Image, (GO_Image.get_width() / 2, GO_Image.get_height() / 2)).convert_alpha()
 
-    # To be called only once.
     def SetMazeLevel(self):
         if self.MazeGame is None:
             if self.Level == 1:
@@ -203,7 +196,7 @@ class GamePlay:
                 self.MazeGame = Maze(40, 40)
             self.PlayerCellCoordinates = (self.MazeGame.width - 1, self.MazeGame.height - 1)
             self.GameStartTime = pygame.time.get_ticks()
-        # print(self.MazeGame.solve_maze_a_star())
+
         with open(self.pathAddress, 'w') as file:
             file.write(self.MazeGame.solve_maze_a_star())
 
@@ -212,9 +205,6 @@ class GamePlay:
         self.DisplayMazeBackground()
         self.Player.animate(keys, TimePassed, self.CellWidth, self.MainCellCoordinates)
         self.PlayerCellCoordinatesMover(keys)
-
-        # Timer
-        self.StopwatchValue = pygame.time.get_ticks() - self.GameStartTime
 
         # GameOver
         self.GameOver()
@@ -288,9 +278,6 @@ class GamePlay:
             self.GameOverScreen = True
 
     def GameOverScreenDisplay(self):
-        # print(self.StopwatchValue)
         self.screen.blit(self.GameOverImage, self.GameOverImage.get_rect(
             center=(self.screen.get_width() / 2, self.screen.get_height() / 4)))
 
-    #def ChangeBackground(self):
-        #self.BackgroundType = (self.BackgroundType + 1) % self.TotalBackgroundTypes

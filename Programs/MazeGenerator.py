@@ -6,7 +6,7 @@ pygame.init()
 
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
-RED = (255, 0, 0)  #
+RED = (255, 0, 0)  
 
 size = (600, 600)
 screen = pygame.display.set_mode(size)
@@ -35,7 +35,6 @@ class Cell:
 
         self.walls = [True, True, True, True]  # top , right , bottom , left
 
-        # neighbors
         self.neighbors = []
 
         self.top = 0
@@ -63,19 +62,14 @@ class Cell:
                 pygame.draw.line(screen, BLACK, (self.x, (self.y + width)), (self.x, self.y), 1)  # left
 
     def checkNeighbors(self):
-        # print("Top; y: " + str(int(self.y / width)) + ", y - 1: " + str(int(self.y / width) - 1))
         if int(self.y / width) - 1 >= 0:
             self.top = grid[int(self.y / width) - 1][int(self.x / width)]
-        # print("Right; x: " + str(int(self.x / width)) + ", x + 1: " + str(int(self.x / width) + 1))
         if int(self.x / width) + 1 <= cols - 1:
             self.right = grid[int(self.y / width)][int(self.x / width) + 1]
-        # print("Bottom; y: " + str(int(self.y / width)) + ", y + 1: " + str(int(self.y / width) + 1))
         if int(self.y / width) + 1 <= rows - 1:
             self.bottom = grid[int(self.y / width) + 1][int(self.x / width)]
-        # print("Left; x: " + str(int(self.x / width)) + ", x - 1: " + str(int(self.x / width) - 1))
         if int(self.x / width) - 1 >= 0:
             self.left = grid[int(self.y / width)][int(self.x / width) - 1]
-        # print("--------------------")
 
         if self.top != 0:
             if not self.top.visited:
@@ -136,14 +130,14 @@ while True:
             pygame.quit()
             exit()
 
-    screen.fill(BLACK)  #
+    screen.fill(BLACK)
 
     current_cell.visited = True
     current_cell.current = True
 
-    for y in range(rows):  #
-        for x in range(cols):  #
-            grid[y][x].draw()  #
+    for y in range(rows):  
+        for x in range(cols):  
+            grid[y][x].draw()  
 
     next_cell = current_cell.checkNeighbors()
 

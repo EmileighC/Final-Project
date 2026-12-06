@@ -204,8 +204,7 @@ class Player:
             'up': [(pygame.image.load(f"{image_path}/Up/{i}.png").convert_alpha()) for i in range(10, 12)],
             'down': [pygame.image.load(f"{image_path}/Down/{i}.png").convert_alpha() for i in range(1, 3)],
             'left': [pygame.image.load(f"{image_path}/Left/{i}.png").convert_alpha() for i in range(4, 6)],
-            'right': [pygame.image.load(f"{image_path}/Right/{i}.png").convert_alpha() for i in range(7, 9)]
-        }
+            'right': [pygame.image.load(f"{image_path}/Right/{i}.png").convert_alpha() for i in range(7, 9)]}
         self.direction = 'down'
         self.is_pressed = False
 

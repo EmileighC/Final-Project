@@ -37,7 +37,6 @@ class MainMenu:
         self.BackgroundFrameIndex = 0
         self.is_active = False
         self.Play = False
-        # self.
 
     def BackgroundDisplay(self, BackgroundFrame):
         self.screen.blit(BackgroundFrame, (0, 0))

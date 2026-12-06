@@ -6,7 +6,7 @@ import modules.PlayGame as PlayGame
 import modules.Preferences as Preferences
 
 # Suppress stderr
-# sys.stderr = open(os.devnull, 'w') will add back later
+sys.stderr = open(os.devnull, 'w') 
 
 # Ensuring that the required files exist
 os.makedirs('data', exist_ok=True)
