@@ -6,7 +6,7 @@ import modules.PlayGame as PlayGame
 import modules.Preferences as Preferences
 
 # Suppress stderr
-# sys.stderr = open(os.devnull, 'w')
+# sys.stderr = open(os.devnull, 'w') will add back later
 
 # Ensuring that the required files exist
 os.makedirs('data', exist_ok=True)
@@ -102,8 +102,8 @@ ButtonsFontInactive = pygame.font.Font("media/fonts/HexoriaRegular-BLKMw.ttf", I
 ButtonsFontActive = pygame.font.Font("media/fonts/HexoriaRegular-BLKMw.ttf", ActiveButtonFontSize)
 
 PlayPos = (WINDOW_DIM[0] / 2, 350)
-PreferencesPos = (WINDOW_DIM[0] / 2, 550)
-QuitPos = (WINDOW_DIM[0] / 2, 650)
+PreferencesPos = (WINDOW_DIM[0] / 2, 450)
+QuitPos = (WINDOW_DIM[0] / 2, 550)
 
 # Game!
 GameplayMusicAddress = "media/sounds/BlackCatCafe.mp3"
@@ -137,9 +137,9 @@ PlayerImagesPath = "media/images/Player"
 MazeImagesPath = "media/images/MazeBackground"
 Game = PlayGame.GamePlay(screen, PlayerName, PlayerImagesPath, MazeImagesPath, SolutionPathFileAddress, GameOverPNG_Address)
 #    Game Level Buttons
-EasyPos = (WINDOW_DIM[0] / 2, 100)
+EasyPos = (WINDOW_DIM[0] / 2, 150)
 MediumPos = (WINDOW_DIM[0] / 2, 300)
-DifficultPos = (WINDOW_DIM[0] / 2, 500)
+DifficultPos = (WINDOW_DIM[0] / 2, 450)
 GLB_Easy = MainMenu.MainMenuButton(screen, "EASY", ButtonsFontInactive, ButtonsFontActive, MMButtonsImage, EasyPos,
                                    ButtonSound)
 GLB_Medium = MainMenu.MainMenuButton(screen, "MEDIUM", ButtonsFontInactive, ButtonsFontActive, MMButtonsImage,
@@ -154,7 +154,8 @@ GLB_Level_Back = MainMenu.MainMenuButton(screen, "BACK", ButtonsFontInactive, Bu
 GameRightBackground = MainMenuBackground[0].subsurface(pygame.Rect(screen.get_height() + Game.XShift, 0, screen.get_width() - (screen.get_height() + Game.XShift), screen.get_height()))
 
 # Game Over
-GameOver_Back = MainMenu.MainMenuButton(screen, "MAIN MENU", ButtonsFontInactive, ButtonsFontActive, BackButtonBackground, BackButtonPos, ButtonSound)
+MainMenuPos = (WINDOW_DIM[0] / 2, 475)
+GameOver_Back = MainMenu.MainMenuButton(screen, "MAIN MENU", ButtonsFontInactive, ButtonsFontActive, BackButtonBackground, MainMenuPos, ButtonSound)
 
 #        GameButtons
 GameSoundButtonPos = ((screen.get_height() + screen.get_width()) / 2 + Game.XShift / 2, screen.get_height() / 2 + 100)
